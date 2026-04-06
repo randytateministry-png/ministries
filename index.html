@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Randy Tate Ministries</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f6f8;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+/* NAVIGATION */
+header {
+  background: rgba(15,23,42,0.95);
+  backdrop-filter: blur(6px);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1100;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 15px;
+  flex-wrap: wrap;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+nav a.active {
+  color: #60a5fa;
+}
+
+/* NOTIFICATION BANNER */
+#notification-banner {
+  position: fixed;
+  top: 60px;
+  width: 100%;
+  background: #2563eb;
+  color: white;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  z-index: 1200;
+  display: none;
+}
+#notification-banner a { color: white; text-decoration: underline; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65') center/cover;
+  color: white;
+  text-align: center;
+  padding: 180px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/cubes.png') repeat;
+  opacity: 0.05;
+}
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  animation: fadeSlideDown 1s ease forwards;
+}
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  animation: fadeSlideDown 1.5s ease forwards;
+}
+@keyframes fadeSlideDown {
+  0% {opacity:0; transform:translateY(-20px);}
+  100% {opacity:1; transform:translateY(0);}
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 22px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+.btn:hover { background: #1d4ed8; transform: scale(1.05); }
+
+/* SECTIONS */
+section {
+  padding: 100px 20px;
+  max-width: 1000px;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.6s ease;
+}
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SECTION COLORS */
+#about { background: #e0f2fe; border-radius: 15px; padding: 120px 20px; margin-bottom: 40px;}
+#mission { background: #fef3c7; border-radius: 15px; padding: 120px 20px; margin-bottom: 40px;}
+#videos { background: #fefefe; padding: 120px 20px; border-radius: 15px; margin-bottom: 40px;}
+#facebook { background: #e0f7fa; border-radius: 15px; padding: 120px 20px; margin-bottom: 40px;}
+#recommend { background: #f3e8ff; border-radius: 15px; padding: 120px 20px; margin-bottom: 40px;}
+
+/* TEAM */
+.team-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+.person {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.person:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.person img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* IFRAME */
+iframe { border-radius: 10px; margin-top: 20px; width: 100%; }
+
+/* FORM */
+.form-container iframe { width: 100%; min-height: 600px; }
+
+/* BACK TO TOP */
+#topBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: none;
+  background: #2563eb;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+/* FOOTER */
+footer {
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#team">Ministry</a>
+    <a href="#about">About</a>
+    <a href="#mission">Mission</a>
+    <a href="#videos">Messages</a>
+    <a href="#facebook">Facebook</a>
+    <a href="#recommend">Recommend</a>
+  </nav>
+</header>
+
+<div id="notification-banner"></div>
+
+<section id="home" class="hero show">
+  <h1>Randy Tate Ministries</h1>
+  <p>Sharing Faith, Truth, and Hope Through the Word of God</p>
+  <a href="https://www.youtube.com/@RandyTate-pe9li" class="btn" target="_blank" rel="noopener noreferrer">YouTube</a>
+  <a href="https://www.facebook.com/lyndia.tate/" class="btn" target="_blank" rel="noopener noreferrer">Facebook</a>
+</section>
+
+<section id="team">
+  <h2>Meet the Ministry</h2>
+  <div class="team-container">
+    <div class="person"><img src="images/randy.jpg" alt="Randy Tate"><h3>Randy Tate</h3><p>Teacher & Founder</p></div>
+    <div class="person"><img src="images/lyndia.jpg" alt="Lyndia Tate"><h3>Lyndia Tate</h3><p>Ministry Partner</p></div>
+    <div class="person"><img src="images/darren.jpg" alt="Darren Tate"><h3>Darren Tate</h3><p>Video Production & Media</p></div>
+    <div class="person"><img src="images/christopher.jpg" alt="Christopher Egloff"><h3>Christopher Egloff</h3><p>Website Developer & Technician</p></div>
+  </div>
+</section>
+
+<section id="about">
+<h2>About Randy Tate Ministries</h2>
+<p>Randy Tate Ministries shares the Gospel through teaching, encouragement, and digital outreach. Our goal is to help believers grow in faith and deepen understanding of God’s Word.</p>
+</section>
+
+<section id="mission">
+<h2>Our Mission</h2>
+<p>To proclaim biblical truth, strengthen believers, and reach those seeking hope and purpose through Christ. We aim to build a strong, faith-centered online community.</p>
+</section>
+
+<section id="videos">
+<h2>Latest Messages</h2>
+<!-- Replace with your actual latest video URL -->
+<iframe height="400" src="https://www.youtube.com/embed/REPLACE_WITH_LATEST_VIDEO_ID" allowfullscreen></iframe>
+<p style="text-align:center; font-style:italic;">If no video shows, please check the channel for latest uploads.</p>
+</section>
+
+<section id="facebook">
+<h2>Facebook Updates</h2>
+<iframe height="500" src="https://www.facebook.com/plugins/page.php?href=https://www.facebook.com/lyndia.tate/&tabs=timeline"></iframe>
+</section>
+
+<section id="recommend">
+<h2>Recommend a Topic</h2>
+<p>Submit ideas for future videos or posts:</p>
+<div class="form-container">
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeR2bq-EN5ZnVKl2e4WyZ45FW5FF2XRtDU3VgFHAyRcYZeUbw/viewform?embedded=true"></iframe>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Randy Tate Ministries</p>
+</footer>
+
+<div id="topBtn" onclick="window.scrollTo({ top:0, behavior:'smooth' })">↑</div>
+
+<script>
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+  sections.forEach(sec => {if(sec.getBoundingClientRect().top < window.innerHeight - 100){sec.classList.add('show');}});
+  document.getElementById("topBtn").style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+const links = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let current = "";
+  sections.forEach(sec => {if(window.scrollY >= sec.offsetTop - 150){current = sec.id;}});
+  links.forEach(a => {a.classList.remove('active'); if(a.getAttribute('href') === "#" + current){a.classList.add('active');}});
+});
+
+// Notification Banner Demo
+const banner = document.getElementById('notification-banner');
+banner.innerHTML = `🎬 <a href="https://www.youtube.com/@RandyTate-pe9li" target="_blank">New Video Uploaded!</a> | 📘 <a href="https://www.facebook.com/lyndia.tate/" target="_blank">Latest Facebook Post</a>`;
+banner.style.display = 'block';
+</script>
+</body>
+</html>
